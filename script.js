@@ -44,8 +44,6 @@ const galleryItems = [
   {src:"assets/images/12-close-together.jpg",caption:"Closer than words"},
   {src:"assets/images/13-special-evening.jpg",caption:"One of our special evenings"},
   {src:"assets/images/14-another-hug.jpg",caption:"A moment I wish I could pause"},
-  {src:"assets/images/15-jay-curls.jpg",caption:"A little glimpse of me"},
-  {src:"assets/images/16-jay-selfie.jpg",caption:"Me, thinking of you"},
   {src:"assets/images/17-kia-selfie.jpg",caption:"Beautiful, as always"},
   {src:"assets/images/18-jay-throwback.jpg",caption:"Another memory of me"}
 ];
@@ -96,3 +94,12 @@ const canvas=$("#stars"),ctx=canvas.getContext("2d");let stars=[];
 function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:100},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.4+.3,a:Math.random()*.7+.15,s:Math.random()*.012+.003}))}
 function twinkle(){ctx.clearRect(0,0,innerWidth,innerHeight);stars.forEach(s=>{s.a+=s.s;if(s.a>.9||s.a<.12)s.s*=-1;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,220,240,${s.a})`;ctx.fill()});requestAnimationFrame(twinkle)}
 addEventListener("resize",resize);resize();twinkle();
+
+// A small constellation of personal notes. Tap a star to reveal its message.
+$$(".constellation-star").forEach(star => {
+  star.addEventListener("click", () => {
+    $$(".constellation-star").forEach(s => s.classList.remove("chosen"));
+    star.classList.add("chosen");
+    $("#starNote").innerHTML = `<span>♡</span><p>${star.dataset.note}</p>`;
+  });
+});
